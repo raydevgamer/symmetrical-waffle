@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading DiskAds...</title>
+<style>
+    /* Animasi background pelangi */
+    @keyframes rainbow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(270deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+        background-size: 1400% 1400%;
+        animation: rainbow 10s ease infinite;
+        font-family: Arial, sans-serif;
+        flex-direction: column;
+        color: #fff;
+        text-align: center;
+    }
+
+    /* Logo */
+    .logo {
+        width: 120px;
+        margin-bottom: 20px;
+        filter: drop-shadow(0 0 10px #000);
+    }
+
+    /* Tulisan status */
+    #statusText {
+        font-size: 16px;
+        margin-bottom: 15px;
+        text-shadow: 0 0 5px #000;
+    }
+
+    /* Loading bar container */
+    .loading-container {
+        width: 300px;
+        height: 20px;
+        background: rgba(0,0,0,0.4);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    /* Loading bar bergerak geser-geser */
+    .loading-bar {
+        width: 50px;
+        height: 100%;
+        background: linear-gradient(90deg, #ffffff, #ffcc00);
+        position: absolute;
+        animation: move 2s ease-in-out infinite alternate;
+        border-radius: 10px;
+    }
+
+    @keyframes move {
+        0% { left: 0; }
+        100% { left: 250px; } /* container width - bar width */
+    }
+
+    #loadingText {
+        font-size: 18px;
+        text-shadow: 0 0 5px #000;
+    }
+</style>
+</head>
+<body>
+    <!-- Logo DiskAds -->
+    <img src="https://i.ibb.co/4f3Qy2H/DiskAds-Logo.png" alt="DiskAds Logo" class="logo">
+
+    <!-- Tulisan status -->
+    <div id="statusText">Menunggu website merespon...</div>
+
+    <!-- Loading bar -->
+    <div class="loading-container">
+        <div class="loading-bar"></div>
+    </div>
+    <div id="loadingText">Loading...</div>
+
+<script>
+    // Simulasikan loading tergantung kecepatan internet
+    let startTime = new Date().getTime();
+    let image = new Image();
+    image.src = "https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png?rand=" + Math.random();
+
+    image.onload = image.onerror = function() {
+        let endTime = new Date().getTime();
+        let duration = endTime - startTime;
+
+        // Minimal 2 detik, maksimal 6 detik
+        let delay = Math.min(Math.max(duration * 2, 2000), 6000);
+
+        // Ganti tulisan status sebelum redirect
+        document.getElementById("statusText").innerText = "Website merespon! Mengarahkan...";
+        document.getElementById("loadingText").innerText = "Selesai!";
+
+        setTimeout(function() {
+            window.location.href = "https://lootaspect.my.canva.site/keysystem-7script-qaswerty-page-allformat"; // Ganti dengan link tujuan
+        }, delay);
+    }
+</script>
+</body>
+</html>
